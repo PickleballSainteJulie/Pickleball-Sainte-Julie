@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pickleball Sainte-Julie - Contact</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header (garde ton header commun existant) -->
+  <header>
+    <div class="header-container">
+      <img src="images/logo.png" alt="Logo Pickleball Sainte-Julie" class="logo">
+      <h1>Pickleball Sainte-Julie</h1>
+      <nav>
+        <a href="index.html">Accueil</a>
+        <a href="apropos.html">À propos</a>
+        <a href="ca.html">Conseil d’Administration</a>
+        <a href="inscriptions.html">Inscriptions</a>
+        <a href="evenements.html">Événements</a>
+        <a href="reglements.html">Règlements et Politiques</a>
+        <a href="photos.html">Photos</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section-content">
+    <h2>Contact</h2>
+    <p>Envoie-nous un message — nous te répondrons dès que possible.</p>
+
+    <!-- FORMULAIRE + FORM SUBMIT -->
+    <form action="https://formsubmit.co/TON_EMAIL@DOMAINE.COM" method="POST">
+      <!-- options utiles FormSubmit -->
+      <input type="hidden" name="_captcha" value="false">            <!-- désactive captcha FormSubmit (optionnel) -->
+      <input type="hidden" name="_subject" value="Message site PSJ"> <!-- sujet de l'email reçu -->
+      <input type="hidden" name="_next" value="https://tonsite.com/thankyou.html"> <!-- redirection après envoi -->
+
+      <label for="nom">Nom :</label>
+      <input type="text" id="nom" name="nom" required>
+
+      <label for="email">Email :</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="telephone">Téléphone (optionnel) :</label>
+      <input type="tel" id="telephone" name="telephone">
+
+      <label for="message">Message :</label>
+      <textarea id="message" name="message" rows="6" required></textarea>
+
+      <button type="submit">Envoyer</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>© 2025 Pickleball Sainte-Julie</p>
+  </footer>
+</body>
+</html>

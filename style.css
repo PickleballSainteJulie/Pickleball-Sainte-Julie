@@ -1,0 +1,360 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f4f4f4;
+}
+
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  padding: 10px 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  z-index: 1000;
+}
+
+.header-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+header .logo {
+  height: 180px;
+}
+
+nav a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  font-size: 24px;
+}
+
+nav a:hover {
+  color: #f57c00;
+}
+
+/* HERO plein écran moderne (remplace l'ancien .hero/.hero-content) */
+.hero-hero {
+  position: relative;
+  width: 100%;
+  min-height: 70vh;           /* hauteur : 70% de la fenêtre (ajuste si besoin) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff;
+}
+
+/* image en background qui remplit tout */
+.hero-bg {
+  position: absolute;
+  inset: 0;                   /* top:0; right:0; bottom:0; left:0; */
+  background-position: center;
+  background-size: cover;     /* remplit sans déformation */
+  background-repeat: no-repeat;
+  transform: scale(1);
+  transition: transform 10s linear; /* léger zoom lent si tu veux */
+}
+
+/* overlay sombre pour lisibilité du texte */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);  /* ajuste l'opacité si nécessaire */
+}
+
+/* contenu centré */
+.hero-inner {
+  position: relative; /* au-dessus de l'overlay */
+  z-index: 2;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  max-width: 1100px;
+}
+
+/* titres et paragraphes */
+.hero-inner h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.8rem); /* responsive */
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+
+.hero-inner p {
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  margin-bottom: 18px;
+  color: #f3f3f3;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* bouton hero */
+.hero-btn {
+  display: inline-block;
+  padding: 12px 28px;
+  background: linear-gradient(180deg,#ff8a00,#f57c00);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(245,124,0,0.28);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.hero-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(245,124,0,0.34);
+}
+
+/* Optionnel : léger zoom lent à l'hover */
+.hero-hero:hover .hero-bg {
+  transform: scale(1.03);
+}
+
+/* Responsive : hauteur et taille texte */
+@media (min-width: 1200px) {
+  .hero-hero { min-height: 78vh; }
+}
+
+@media (max-width: 700px) {
+  .hero-inner h2 { font-size: 1.6rem; }
+  .hero-inner p { font-size: 0.98rem; padding: 0 10px; }
+  .hero-hero { min-height: 56vh; }
+  .hero-btn { padding: 10px 20px; }
+}
+
+
+.hero-content {
+  background: rgba(0,0,0,0.5);
+  display: inline-block;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 30px;
+  background-color: #f57c00;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background-color: #e66b00;
+}
+
+/* Sections */
+.section-content {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* À propos */
+.apropos-flex {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.apropos-text {
+  flex: 1;
+}
+
+.apropos-image {
+  flex: 1;
+}
+
+.apropos-image img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* Conseil d'administration et Événements */
+.ca-grid, .event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.ca-card, .event-card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.ca-card:hover, .event-card:hover {
+  transform: translateY(-5px);
+}
+
+.ca-card img, .event-card img {
+  width: 100%;
+  display: block;
+}
+
+.ca-card h3, .event-card h3 {
+  margin: 15px;
+}
+
+.ca-card p, .event-card p {
+  margin: 0 15px 15px 15px;
+}
+
+/* Photos */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.photo-card {
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.photo-card img {
+  width: 100%;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.photo-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Formulaire */
+form {
+  max-width: 600px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+form input, form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background-color: #f57c00;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #e66b00;
+}
+
+/* PDF list (Règlements et Politiques) */
+.pdf-list {
+  list-style: none;
+  padding: 0;
+}
+
+.pdf-list li {
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pdf-list span {
+  font-weight: bold;
+  max-width: 70%;
+}
+
+.btn-pdf {
+  padding: 8px 15px;
+  background: #f57c00;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.btn-pdf:hover {
+  background: #e66b00;
+}
+
+/* Footer */
+footer {
+  background: #333;
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+footer a {
+  color: white;
+  text-decoration: none;
+  margin: 0 5px;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .apropos-flex {
+    flex-direction: column;
+  }
+
+  nav {
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 5px 10px;
+  }
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
